@@ -1,0 +1,30 @@
+# Gradle / Android Studio
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+
+# container build output
+build-out/
+
+# release signing key: never commit (see signing/README-SIGNING.txt)
+signing/*.p12
+signing/*.jks
+signing/*.keystore
+signing/keystore.properties
+
+# built apps go on the GitHub release page, not in git
+*.apk
+*.aab
+*.idsig
+
+# probe output from a real TV (can hold serials and IPs)
+tools/probe/fixtures/
+
+.DS_Store
+Thumbs.db
