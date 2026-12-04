@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a signed RokuPad release APK without the Android SDK, using
+# Builds a signed RokuPad APK without the Android SDK, using
 # Ubuntu's packaged Android tools. This is how the APK in the zip was built
 # (the official SDK download server was not reachable from the build machine).
 # Android Studio users: ignore this and use the normal Gradle project at the root.
@@ -78,10 +78,25 @@ zipalign -f -p 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"
 
 echo "== 6/7 sign =="
 PROPS="$ROOT/signing/keystore.properties"
-[ -f "$PROPS" ] || { echo "Missing $PROPS (see signing/README-SIGNING.txt)"; exit 1; }
+KS_DIR="$ROOT/signing"
+if [ ! -f "$PROPS" ]; then
+  # No release key: sign with a throwaway key so the APK still installs on a
+  # clean phone. It can't update a release-signed install.
+  KS_DIR="$ROOT/build-out/throwaway-key"
+  PROPS="$KS_DIR/keystore.properties"
+  if [ ! -f "$PROPS" ]; then
+    mkdir -p "$KS_DIR"
+    keytool -genkeypair -keystore "$KS_DIR/throwaway.p12" -storetype PKCS12 -alias rokupad \
+      -keyalg RSA -keysize 2048 -validity 3650 -storepass rokupad -keypass rokupad \
+      -dname "CN=RokuPad local build" >/dev/null
+    printf 'storeFile=throwaway.p12\nstorePassword=rokupad\nkeyAlias=rokupad\nkeyPassword=rokupad\n' > "$PROPS"
+  fi
+  echo "WARNING: signing/keystore.properties not found, signing with a throwaway key."
+  echo "         This APK will not install over a release build (see signing/README-SIGNING.txt)."
+fi
 prop() { sed -n "s/^$1=//p" "$PROPS" | tr -d '\r'; }
 mkdir -p "$(dirname "$OUT_APK")"
-apksigner sign --ks "$ROOT/signing/$(prop storeFile)" --ks-key-alias "$(prop keyAlias)" \
+apksigner sign --ks "$KS_DIR/$(prop storeFile)" --ks-key-alias "$(prop keyAlias)" \
   --ks-pass "pass:$(prop storePassword)" --key-pass "pass:$(prop keyPassword)" \
   --min-sdk-version 26 --out "$OUT_APK" "$WORK/aligned.apk"
 

@@ -6,7 +6,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-// The release key lives in ../signing (keep it: every update must be signed with it).
+// Release signing is optional: put the key in signing/ (see signing/README-SIGNING.txt).
+// Without it, assembleRelease gives an unsigned APK; use assembleDebug to sideload.
 val signingProps = Properties().apply {
     val f = rootProject.file("signing/keystore.properties")
     if (f.exists()) f.inputStream().use { load(it) }
