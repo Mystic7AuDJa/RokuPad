@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- SYNTHETIC fixture. -->
+<apps>
+	<app id="tvinput.hdmi1" type="tvin" version="1.0.0">HDMI 1</app>
+	<app id="tvinput.dtv" type="tvin" version="1.0.0">Antenna TV</app>
+	<app id="12" type="appl" version="5.2.98079396">Netflix</app>
+	<app id="837" type="appl" version="2.21.100014">YouTube</app>
+	<app id="2285" type="appl" version="6.73.5">Hulu</app>
+	<app id="13535" type="appl" version="7.2.0">Plex - Free Movies &amp; TV</app>
+</apps>
