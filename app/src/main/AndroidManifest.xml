@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Sockets. At targetSdk 36 this is also what grants local-network access.
+         ACCESS_LOCAL_NETWORK is deliberately NOT declared until targetSdk 37 (spec 7.2). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Find the Wi-Fi network and the phone's own address. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Hold a MulticastLock so SSDP discovery replies are not filtered by the Wi-Fi chip. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+        android:name="app.rokupad.RokuPadApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name="app.rokupad.ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name="app.rokupad.ui.ConnectActivity" android:exported="false" android:label="Find your TV" android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity android:name="app.rokupad.ui.KeyboardActivity" android:exported="false" android:label="Keyboard" android:windowSoftInputMode="stateVisible|adjustResize" />
+        <activity android:name="app.rokupad.ui.AppsActivity" android:exported="false" android:label="Apps" />
+        <activity android:name="app.rokupad.ui.SettingsActivity" android:exported="false" android:label="Settings" />
+        <activity android:name="app.rokupad.ui.DiagnosticsActivity" android:exported="false" android:label="Diagnostics" />
+        <activity android:name="app.rokupad.ui.HelpActivity" android:exported="false" android:label="Help" />
+
+        <service
+            android:name="app.rokupad.tile.PowerTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_power"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.ACTIVE_TILE" android:value="false" />
+        </service>
+    </application>
+</manifest>

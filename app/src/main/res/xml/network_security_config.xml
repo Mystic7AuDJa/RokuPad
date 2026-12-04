@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ECP is plain http:// on port 8060. Allow cleartext app-wide; the ECP
+     client itself refuses any address that is not a private home-network IP. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,0 +1,17 @@
+<resources>
+    <color name="bg">#FFF4F2F8</color>
+    <color name="key">#FFFFFFFF</color>
+    <color name="key_pressed">#FFDCD6EA</color>
+    <color name="key_stroke">#FFD3CDE0</color>
+    <color name="key_text">#FF1C1830</color>
+    <color name="accent">#FF6C3FC4</color>
+    <color name="accent_pressed">#FF4F2A99</color>
+    <color name="key_text_accent">#FFFFFFFF</color>
+    <color name="power">#FFB3261E</color>
+    <color name="power_pressed">#FF8C1D17</color>
+    <color name="text">#FF1C1830</color>
+    <color name="text_muted">#FF5E586E</color>
+    <color name="card">#FFFFFFFF</color>
+    <color name="warn">#FFB3261E</color>
+    <color name="scrim">#E6F4F2F8</color>
+</resources>

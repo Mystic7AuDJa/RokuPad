@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:gravity="center_vertical"
+                android:paddingStart="6dp"
+                android:text="No TV selected"
+                android:textColor="@color/text"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:background="?android:attr/selectableItemBackground"
+                android:contentDescription="TV status. Tap for details." />
+
+            <Button
+                android:id="@+id/btnTv"
+                style="@style/Key"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_weight="0"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="Find TV"
+                android:contentDescription="Find or change TV" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="4dp"
+            android:textColor="@color/warn"
+            android:textSize="14sp"
+            android:visibility="gone"
+            android:background="?android:attr/selectableItemBackground" />
+
+        <LinearLayout style="@style/Row">
+            <Button android:id="@+id/kPower" style="@style/Key.Power" android:text="Power" android:contentDescription="Power. Long press for the other power action." />
+            <Button android:id="@+id/kHome" style="@style/Key" android:text="Home" android:contentDescription="Home" />
+            <Button android:id="@+id/kBack" style="@style/Key" android:text="Back" android:contentDescription="Back" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Row">
+            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <Button android:id="@+id/kUp" style="@style/Key" android:text="▲" android:contentDescription="Up" />
+            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Row">
+            <Button android:id="@+id/kLeft" style="@style/Key" android:text="◀" android:contentDescription="Left" />
+            <Button android:id="@+id/kOk" style="@style/Key.Accent" android:text="OK" android:textStyle="bold" android:contentDescription="OK, select" />
+            <Button android:id="@+id/kRight" style="@style/Key" android:text="▶" android:contentDescription="Right" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Row">
+            <Button android:id="@+id/kReplay" style="@style/Key" android:text="↺" android:textSize="14sp" android:contentDescription="Instant replay" />
+            <Button android:id="@+id/kDown" style="@style/Key" android:text="▼" android:contentDescription="Down" />
+            <Button android:id="@+id/kInfo" style="@style/Key" android:text="✱" android:contentDescription="Options, the star key" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Row">
+            <Button android:id="@+id/kRev" style="@style/Key" android:text="◀◀" android:contentDescription="Rewind" />
+            <Button android:id="@+id/kPlay" style="@style/Key" android:text="▶ ❚❚" android:contentDescription="Play or pause" />
+            <Button android:id="@+id/kFwd" style="@style/Key" android:text="▶▶" android:contentDescription="Fast forward" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Row">
+            <Button android:id="@+id/kVolDown" style="@style/Key" android:text="Vol −" android:contentDescription="Volume down" />
+            <Button android:id="@+id/kMute" style="@style/Key" android:text="Mute" android:contentDescription="Mute" />
+            <Button android:id="@+id/kVolUp" style="@style/Key" android:text="Vol +" android:contentDescription="Volume up" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Row">
+            <Button android:id="@+id/kChDown" style="@style/Key" android:text="CH −" android:contentDescription="Channel down" />
+            <Button android:id="@+id/kInput" style="@style/Key" android:text="Input" android:contentDescription="Choose TV input" />
+            <Button android:id="@+id/kChUp" style="@style/Key" android:text="CH +" android:contentDescription="Channel up" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Row">
+            <Button android:id="@+id/kKeyboard" style="@style/Key.Accent" android:text="Keyboard" android:contentDescription="Phone keyboard" />
+            <Button android:id="@+id/kApps" style="@style/Key" android:text="Apps" android:contentDescription="App launcher" />
+            <Button android:id="@+id/kSettings" style="@style/Key" android:text="More" android:contentDescription="Settings, diagnostics and help" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Full-screen card shown when the TV refuses remote control (spec 12.2). -->
+    <ScrollView
+        android:id="@+id/blockedOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/scrim"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:paddingTop="0dp"
+                android:text="Your TV is blocking remote apps"
+                android:textSize="20sp" />
+
+            <TextView
+                style="@style/Body"
+                android:text="@string/blocked_steps" />
+
+            <TextView
+                android:id="@+id/blockedDetail"
+                style="@style/Body"
+                android:paddingTop="10dp"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+                <Button android:id="@+id/blockedRetry" style="@style/Key.Accent" android:text="Try again" />
+                <Button android:id="@+id/blockedDiag" style="@style/Key" android:text="Diagnostics" />
+                <Button android:id="@+id/blockedClose" style="@style/Key" android:text="Close" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
