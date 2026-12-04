@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- Builds work without the release key: Gradle falls back to unsigned/debug,
+  build-apk.sh signs with a throwaway key and warns.
+- build-apk.sh: fixed the download message ending up in the jar path on a
+  fresh cache; retry Maven Central rate limits.
+
 ## 0.1.0 (version code 1), 2026-12-01
 First build.
 - Remote: power (reads the TV's power state; long-press for the other power
@@ -16,6 +22,4 @@ First build.
 - Phone volume buttons control TV volume; Quick Settings power tile.
 - Fixed before release (found by the screen smoke test): arrow/volume/channel
   keys ignored non-touch clicks (keyboard, Switch Access, Voice Access).
-- tools/probe/probe.sh: fixed the spec's "get" helper argument bug.
-- Changed from the spec: package id is app.rokupad (spec placeholder had a
-  personal name); README is README.txt.
+- tools/probe/probe.sh: fixed the get helper's argument handling.
