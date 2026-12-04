@@ -18,7 +18,7 @@ import app.rokupad.ecp.LanAddress
 
 /**
  * Find the TV: SSDP discovery runs on open, the /24 scan is one tap away,
- * and manual IP entry is always visible (spec 8.3).
+ * and manual IP entry is always visible.
  */
 class ConnectActivity : Activity() {
 

@@ -104,7 +104,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Full-screen card shown when the TV refuses remote control (spec 12.2). -->
+    <!-- Full-screen card shown when the TV refuses remote control. -->
     <ScrollView
         android:id="@+id/blockedOverlay"
         android:layout_width="match_parent"

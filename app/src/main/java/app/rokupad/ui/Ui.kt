@@ -55,7 +55,7 @@ object Ui {
         cm.setPrimaryClip(ClipData.newPlainText(label, text))
     }
 
-    /** One friendly sentence per failure type (spec 12.2). Never a stack trace. */
+    /** One friendly sentence per failure type. Never a stack trace. */
     fun describe(r: EcpResult): String = when (r) {
         is EcpResult.Success -> "OK"
         is EcpResult.ControlBlocked -> "Your TV is blocking remote apps (HTTP ${r.status})."

@@ -20,7 +20,7 @@ import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * App launcher (spec 10.2). If the TV does not answer /query/apps (404,
+ * App launcher. If the TV does not answer /query/apps (404,
  * empty, or blocked), the grid is replaced by a calm message, not an error.
  */
 class AppsActivity : Activity() {

@@ -16,7 +16,7 @@ record() { # name status file
   printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$bytes" "$snippet" | tee -a "$LOG"
 }
 
-get() { # path outfile   (fixed from the spec, which read $2/$3 and aborted under set -u)
+get() { # path outfile   (reads $1/$2; reading $2/$3 aborted under set -u)
   local code
   code=$(curl -sS --max-time 5 -o "$OUT/$2" -w '%{http_code}' "$BASE/$1" 2>/dev/null) || code="ERR"
   record "GET $1" "$code" "$OUT/$2"

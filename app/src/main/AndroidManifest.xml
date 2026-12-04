@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Sockets. At targetSdk 36 this is also what grants local-network access.
-         ACCESS_LOCAL_NETWORK is deliberately NOT declared until targetSdk 37 (spec 7.2). -->
+         ACCESS_LOCAL_NETWORK is deliberately NOT declared until targetSdk 37. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Find the Wi-Fi network and the phone's own address. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />

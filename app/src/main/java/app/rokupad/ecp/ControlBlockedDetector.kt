@@ -3,8 +3,8 @@ package app.rokupad.ecp
 /**
  * Decides whether a failed keypress means "the TV is blocking remote apps".
  *
- * Roku documents no single status code for this. Reports seen while writing
- * the spec: 403 with an empty body, 401, and a 200-less reply whose body says
+ * Roku documents no single status code for this. Reports from users and
+ * libraries: 403 with an empty body, 401, and a 200-less reply whose body says
  * "ECP command not allowed in Limited mode". So we look at all of them.
  */
 object ControlBlockedDetector {
@@ -26,7 +26,7 @@ object ControlBlockedDetector {
     }
 
     /**
-     * The third rule from the spec: device-info answered fine, yet a keypress
+     * Third rule: device-info answered fine, yet a keypress
      * failed with a non-2xx code. Callers use this after a failed key when the
      * last device-info read succeeded.
      */

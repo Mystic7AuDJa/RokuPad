@@ -233,7 +233,7 @@ class MainActivity : Activity(), CommandQueue.Listener {
             .show()
     }
 
-    /** One background search by serial per failure burst (spec 8.2). */
+    /** One background search by serial per failure burst. */
     private fun maybeRediscover() {
         val now = System.currentTimeMillis()
         if (rediscovering || now - lastFailureAt < 15_000) return

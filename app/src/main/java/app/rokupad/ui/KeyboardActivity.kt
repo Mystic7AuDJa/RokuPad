@@ -19,7 +19,7 @@ import app.rokupad.keyboard.TextDiff
 import app.rokupad.queue.CommandQueue
 
 /**
- * Type on the phone, text appears on the TV (spec 9.4).
+ * Type on the phone, text appears on the TV.
  *
  * Live mode mirrors every change in the box as it happens. Send-line mode
  * types a whole line when you tap Send. The TV has no "is a keyboard open?"

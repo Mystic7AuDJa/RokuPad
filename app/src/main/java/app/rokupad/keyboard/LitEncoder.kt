@@ -3,7 +3,7 @@ package app.rokupad.keyboard
 /**
  * Turns typed text into the part after "Lit_" in POST /keypress/Lit_<x>.
  *
- * Rule (spec 9.2): one request per Unicode code point; encode the code point
+ * Rule: one request per Unicode code point; encode the code point
  * as UTF-8; percent-encode every byte except unreserved ASCII
  * (A-Z a-z 0-9 - . _ ~).
  *
