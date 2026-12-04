@@ -5,7 +5,7 @@
 # Android Studio users: ignore this and use the normal Gradle project at the root.
 #
 # Needs (Ubuntu 24.04): sudo apt install aapt android-sdk-build-tools dalvik-exchange \
-#        apksigner zipalign openjdk-17-jdk-headless python3 curl unzip
+#        apksigner zipalign dexdump openjdk-17-jdk-headless python3 curl zip unzip
 #        plus Gradle 8.x on PATH (or GRADLE=/path/to/gradle).
 # Usage: tools/container-build/build-apk.sh [output.apk]
 set -euo pipefail
@@ -31,8 +31,8 @@ mkdir -p "$CACHE" "$WORK"
 fetch() { # version
   local f="$CACHE/android-all-$1.jar"
   if [ ! -s "$f" ]; then
-    echo "Downloading android-all $1 ..."
-    curl -fL --retry 3 -o "$f.part" "$MAVEN/org/robolectric/android-all/$1/android-all-$1.jar"
+    echo "Downloading android-all $1 ..." >&2
+    curl -fsSL --retry 5 --retry-all-errors -o "$f.part" "$MAVEN/org/robolectric/android-all/$1/android-all-$1.jar"
     mv "$f.part" "$f"
   fi
   echo "$f"
