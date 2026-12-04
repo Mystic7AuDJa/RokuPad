@@ -1,0 +1,31 @@
+RokuPad notices and credits
+===========================
+RokuPad's code was written for this project. The projects below were read for
+ideas (API shape, key names, behaviour). No source code was copied from them.
+
+RoMote by William Seemann (Android Roku remote)
+  Apache License 2.0. https://github.com/wseemann/RoMote
+Jaku by William Seemann (Kotlin Roku ECP library)
+  Apache License 2.0. https://github.com/wseemann/Jaku
+rokuecp by Chris Talkington (Python ECP client used by Home Assistant)
+  MIT License. https://github.com/ctalkington/python-rokuecp
+  The list of ECP key names in app/src/test/.../UnitTests.kt (RokuKeyTest)
+  is copied as data from rokuecp's const.py to check RokuPad's key spellings.
+  Copyright (c) Chris Talkington. MIT License: permission is granted to use,
+  copy, modify and distribute, provided the copyright notice and permission
+  notice are included; the software is provided "as is", without warranty.
+python-roku by Jeremy Carbaugh
+  BSD 3-Clause License. https://github.com/jcarbaugh/python-roku
+Roku External Control Protocol documentation (Roku, Inc.)
+  https://developer.roku.com/dev/docs/external-control-api
+  "Roku" is a trademark of Roku, Inc. RokuPad is not affiliated with Roku.
+
+Used to build and test (not shipped in the APK unless noted):
+  Kotlin standard library 2.0.21 (Apache 2.0), shipped in the APK.
+  Robolectric and its android-all framework jars (MIT; Android framework under
+    Apache 2.0) for compiling and screen tests.
+  JUnit 4.13.2 (Eclipse Public License 1.0), tests only.
+  Ubuntu android-sdk build tools: aapt2, dx, zipalign, apksigner (Apache 2.0).
+  tools/robolectric-smoke/src/test/java/androidx/test/: small stand-ins
+    written here for a few classes of androidx.test:monitor (Apache 2.0) so
+    Robolectric runs without Google's Maven server. Tests only.
